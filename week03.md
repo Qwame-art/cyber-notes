@@ -147,3 +147,65 @@ A process is a running program, while a service is a backgroung program that per
 
 
 
+ ## Day 5: Searching like a security person: operators, VirusTotal, CVEs
+ Can I Trust This Answer?
+
+1. Who provided the solution, and are they qualified or trustworthy?
+
+2. Is the solution supported by reliable sources, such as official Microsoft documentation?
+
+3. Does the solution apply to my Windows version and the specific problem I'm experiencing?
+
+4. Could following the solution damage my computer, expose my information, or cause data loss?
+
+
+Task 1
+a. CSA || News
+
+csa.gov.gh
+https://www.csa.gov.gh › ncsam_train_ended
+
+
+b. NCSAM Report 2023
+
+csa.gov.gh
+https://www.csa.gov.gh › resources
+
+
+c.Event Viewer
+
+Microsoft Learn
+https://learn.microsoft.com · 29 Jan 2019
+
+
+d.Number of Cybersecurity Act,2020:Act 1038
+
+
+Algorithm : SHA256
+Hash      :  E37DE810DEB9AD71478D53666F5152835475F0002B654FEC8E36C35793642943
+Path      : C:\Users\Administrator\filelab\note.txt
+
+ 
+ Tool: Virus Total
+ File checked:note.txt
+ Hash type:SHA-256
+ Result:No existing report found for the hash.
+ Obervasion:VirusTotal could not provide a detection result because the hashnwas not found.
+
+ Item              Result
+ File              EICAR test file
+ Popular name      virus.eicar/test
+ Detection         not displayed
+ Vendors            several vendors recongnise the EICAR test file
+
+
+ (a)Which product does it affect?
+It affects the SMBv1 server in Microsoft Windows, including Windows 7, Windows 8.1, Windows 10 and several Windows Server versions. 
+
+(b) What could an attacker do?
+An attacker could exploit the vulnerability remotely to run unauthorised code on an affected computer, potentially gaining control of the system. 
+
+(c) How was it used in 2017?
+In 2017, the WannaCry ransomware outbreak used the EternalBlue exploit to take advantage of vulnerable Windows SMB systems, spread across networks and encrypt victims' files.
+
+
