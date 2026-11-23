@@ -209,3 +209,61 @@ An attacker could exploit the vulnerability remotely to run unauthorised code on
 In 2017, the WannaCry ransomware outbreak used the EternalBlue exploit to take advantage of vulnerable Windows SMB systems, spread across networks and encrypt victims' files.
 
 
+## Day 6: Is this file safe? Putting it together
+Check a real file, then send your week report
+Real File Inspection
+
+1. File Name
+
+E-Commerce.pdf
+
+2. First Four Bytes (File Signature)
+
+Command used:
+
+Format-Hex ".\E-Commerce.pdf" | Select-Object -First 1
+
+First four bytes: "25 50 44 46"
+
+Matching signature: "%PDF"
+
+Explanation: The first four bytes represent "%PDF", which indicates that the file begins with a PDF file signature.
+
+3. SHA-256 Hash
+
+Command used:
+
+Get-FileHash ".\E-Commerce.pdf" -Algorithm SHA256 | Format-List
+
+Full SHA-256 hash:
+"B6CA925488BCE19BF92D14EEEB741182D3578068F174D40460AA55716BEB1CEA"
+
+First eight characters: "B6CA9254"
+
+4. VirusTotal Result
+
+Tool used: VirusTotal
+
+Search method: SHA-256 hash lookup.
+
+Result: I could not confirm an existing file report or detection ratio. The page displayed a message that no matching comments were found.
+
+5. File Source
+
+The file was received through WhatsApp.
+
+6. Final Verdict
+
+Verdict: Unsure (N2 – pending confirmation).
+
+Reason: I could not confirm the file's VirusTotal detection result. The PDF signature alone does not prove that the file is safe.
+
+Teach It Back
+
+A PDF file can sometimes be disguised as a program. To identify suspicious files, I should check the actual file extension and its first bytes using PowerShell. A normal PDF usually starts with the hexadecimal bytes "25 50 44 46", which represent "%PDF". I should also calculate its SHA-256 hash and check the hash on VirusTotal. I must remember that a matching PDF signature does not guarantee that the file is safe.
+
+Three Things to Improve
+
+1. Understanding hexadecimal values and file signatures.
+2. Understanding SHA-256 hashes and VirusTotal results.
+3. Understanding how to identify and explain cybersecurity vulnerabilities.
