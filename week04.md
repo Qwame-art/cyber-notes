@@ -146,3 +146,64 @@ cd ../..
 pwd
 /c/Users/Administrator/linuxlab.
 
+
+## Day 5: A small log file: copy, rename, delete, read the ends
+Day 5 – Linux Log Files and File Management
+
+1. Creating a log file
+
+Created "access.log" using "echo", ">" and ">>".
+
+The file contained six entries:
+
+08:01 login ama OK
+08:05 login kofi FAILED
+08:06 login kofi FAILED
+08:07 login kofi FAILED
+08:09 login kofi OK
+08:30 logout ama
+
+2. Reading the log file
+
+(a) Command: "head -n 2 access.log"
+
+Output:
+
+08:01 login ama OK
+08:05 login kofi FAILED
+
+(b) Command: "tail -n 1 access.log"
+
+Output:
+
+08:30 logout ama
+
+(c) Log interpretation:
+
+Kofi failed to log in three consecutive times before successfully logging in at 08:09. This could mean he entered an incorrect password several times before entering the correct one.
+
+3. Copying, renaming and deleting files
+
+First command: "cp access.log backup.log"
+
+First "ls" output:
+
+access.log  backup.log  shop/
+
+Second command: "mv backup.log old.log"
+
+Second "ls" output:
+
+access.log  old.log  shop/
+
+Third command: "rm -i old.log"
+
+Confirmed deletion by typing "y".
+
+Final "ls" output:
+
+access.log  shop/
+
+Conclusion
+
+I learned how to create and read log files, identify failed login attempts, copy files, rename files and delete files using Linux commands.
