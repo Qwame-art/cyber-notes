@@ -17,3 +17,38 @@
 
 (b) RAM in total: 16.0 GB DDR4 (15.9 GB usable).
 
+
+
+## Day 2
+What Linux is: kernel, shell, terminal, distribution
+Linux commands on your own laptop, with Git Bash
+
+
+(a) whoami printed: Qwamez.
+
+(b) pwd printed: /c/User/Administrator.
+
+(c) The Windows-style folder path is: C:\Users\Administrator.
+
+(d) ls displayed the files and folders in my current directory.
+
+(e) echo "Akwaaba" displayed: Akwaaba.
+
+### Same folder, two ways
+
+(a) The first pwd printed: /c/Windows.
+
+(b) The second pwd printed: /c/User/Administrator.
+
+(c) The tilde (~) represents my home directory.
+
+(d) Changing to /C/WINDOWS: Yes, it worked.
+
+On a real Linux computer, folder names are case-sensitive, so /C/WINDOWS and /c/Windows may not refer to the same folder.
+
+
+
+(d) Changing to /C/WINDOWS: No.
+
+On a real Linux computer, folder names are case-sensitive, so /C/WINDOWS and /c/Windows are not the same folder.
+
