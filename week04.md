@@ -207,3 +207,38 @@ access.log  shop/
 Conclusion
 
 I learned how to create and read log files, identify failed login attempts, copy files, rename files and delete files using Linux commands.
+
+
+## Day 6: SSH, the Bandit game, and review
+Day 6 – Linux Cheat Sheet
+
+Command  | Full name|   What it does|   One example
+"whoami" | Who am I | Displays the current username. | "whoami"
+"pwd"    | Print Working Directory| Displays the current directory.| "pwd"
+"ls"     | List| Lists files and folders.| "ls -a"
+"cd"     | Change Directory  | Moves from one directory to another.| "cd ~/linuxlab"
+"mkdir"  | Make Directory      | Creates a new directory.| "mkdir practice"
+"touch"  | Touch    | Creates an empty file.| "touch notes.txt"
+"rmdir"  | Remove Directory  | Removes an empty directory.| "rmdir empty"
+"rm"     | Remove      | Deletes files.| "rm notes.txt"
+"mv"     | Move     | Moves or renames files and directories.| "mv old.txt new.txt"
+"cp"     | Copy     | Copies files or directories.| "cp notes.txt backup.txt"
+"head"   | Head     | Displays the beginning of a file.| "head -n 2 access.log"
+"tail"   | Tail     | Displays the end of a file.| "tail -n 1 access.log"
+
+OverTheWire Bandit, levels 0 to 4, then your week report
+- (a) Use -- before a filename that starts with a hyphen (-).
+- (b) Use quotation marks around filenames containing spaces.
+- (c) Use ls -a to display hidden files.
+
+- (a) A file whose name starts with a hyphen (-) can be opened by using -- before the filename.
+- (b) A file whose name contains spaces can be opened by enclosing the filename in quotation marks.
+- (c) Hidden files can be displayed using the ls -a command.
+-
+
+
+- Level 0 → 1: Learning how to locate and read a file to obtain information.
+- Level 1 → 2: Learning how to handle filenames that start with a hyphen (-).
+- Level 2 → 3: Learning how to work with filenames containing spaces.
+- Level 3 → 4: Learning how to identify and access hidden files.
+-
