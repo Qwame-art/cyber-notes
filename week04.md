@@ -93,3 +93,56 @@ Conclusion
 I learned how to identify hidden files, list files in long format and understand basic Linux file permissions and file types.
 
 
+
+
+## Day 4 – Linux Directory Navigation and Management
+
+1. Building a folder tree
+
+Created a folder named "linuxlab" containing:
+
+- "shop/"
+- "shop/prices.txt"
+- "shop/receipts/"
+- "shop/receipts/monday.txt"
+
+Command used: "mkdir -p", "touch" and "ls".
+
+Outcome: Successfully created the folders and files.
+
+2. Moving around directories
+
+(a) "cd shop/receipts" followed by "pwd"
+
+Expected output: "/c/Users/Administrator/linuxlab/shop/receipts"
+
+(b) "cd .." followed by "pwd"
+
+Output: "/c/User/Administrator/linuxlab/shop"
+
+(c) "cd ../.." followed by "pwd"
+
+Expected output: "/c/User/Administrator/linuxlab"
+
+(d) "cd -" followed by "pwd"
+
+Output: "/c/User/Administrator/linuxlab/shop"
+
+3. Using rmdir
+
+Commands:
+
+- "mkdir empty"
+- "rmdir empty"
+- "rmdir shop"
+
+Error message:
+
+"rmdir: failed to remove 'shop': Directory not empty"
+
+Explanation: The "rmdir" command refused to remove the shop directory because it contains files and subdirectories. It only removes empty directories.
+
+cd ../..
+pwd
+/c/Users/Administrator/linuxlab.
+
