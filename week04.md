@@ -52,3 +52,44 @@ On a real Linux computer, folder names are case-sensitive, so /C/WINDOWS and /c/
 
 On a real Linux computer, folder names are case-sensitive, so /C/WINDOWS and /c/Windows are not the same folder.
 
+
+
+Commands, options and arguments; pwd and ls
+## Day 3
+1. cd ~ takes  you to your home directory
+2. ls -a displays all files, including hidden files
+
+Linux File Listing and Permissions
+
+1. Displaying hidden files
+
+Command: "ls -a"
+
+Outcome: The command displayed all files and folders, including hidden files and directories beginning with a dot ("."), such as ".bash_history", ".gitconfig" and ".vscode".
+
+2. Listing files in long format
+
+Command: "ls -l"
+
+Outcome: The command displayed files and folders with detailed information, including permissions, ownership, file size and modification date.
+
+3. Displaying hidden files in long format
+
+Command: "ls -la"
+
+Outcome: The command displayed both hidden and normal files with detailed information.
+
+4. Understanding file types and permissions
+
+- "d" – Directory (folder).
+- "-" – Regular file.
+- "l" – Symbolic link (shortcut to another file or folder).
+- "r" – Read permission.
+- "w" – Write permission.
+- "x" – Execute permission.
+
+Conclusion
+
+I learned how to identify hidden files, list files in long format and understand basic Linux file permissions and file types.
+
+
