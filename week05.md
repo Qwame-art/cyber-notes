@@ -139,3 +139,218 @@ I did not include my password in my GitHub notes to protect my login credentials
 Conclusion
 
 I learned how to create and configure a virtual machine using Oracle VirtualBox and install Ubuntu Server manually. I also learned about virtual memory allocation, processors, virtual disk storage, network configuration and SSH installation.
+
+
+
+
+
+
+
+## Day 3 First login: users, root, sudo, apt and permission
+Log in, update, look around, then snapshot and SSH
+First Login, Linux Administration, File Permissions and SSH
+
+1. First Login to Ubuntu Server
+
+After completing the Ubuntu Server installation, I restarted the virtual machine.
+
+Steps followed:
+
+1. Waited for the installation process to finish.
+2. Selected Reboot Now.
+3. Pressed Enter when prompted to remove the installation medium.
+4. Waited for the Ubuntu Server login screen.
+5. Entered my Ubuntu username.
+6. Pressed Enter.
+7. Entered my password and pressed Enter to log in.
+
+Outcome: Successfully logged into the Ubuntu Server virtual machine.
+
+2. Identifying the Ubuntu System
+
+After logging in, I executed the following commands:
+
+Command 1:
+"whoami"
+
+Purpose: Displays the username of the currently logged-in user.
+
+Output: [Enter the username displayed.]
+
+Command 2:
+"hostname"
+
+Purpose: Displays the hostname of the computer.
+
+Output: [Enter the hostname displayed.]
+
+Command 3:
+"cat /etc/os-release"
+
+Purpose: Displays information about the installed operating system.
+
+PRETTY_NAME line: [Copy the PRETTY_NAME line displayed.]
+
+Command 4:
+"ip a"
+
+Purpose: Displays network interfaces and their IP addresses.
+
+IP address under enp0s3: [Enter the inet address displayed.]
+
+Network address comparison:
+
+Is the Day 3 IP address the same as the Day 2 network address?
+
+Answer: Yes
+
+3. Updating and Installing Software
+
+I used the Advanced Package Tool (APT) to update and install software packages.
+
+Commands used:
+
+1. "sudo apt update"
+
+Purpose: Updates the package lists from the software repositories.
+
+2. "sudo apt upgrade"
+
+Purpose: Upgrades installed software packages to their latest available versions.
+
+3. "sudo apt install tree"
+
+Purpose: Installs the tree utility, which displays directories and files in a tree-like structure.
+
+4. "tree /etc/apt"
+
+Purpose: Displays the directory structure and files inside "/etc/apt".
+
+5. "ls /root"
+
+Purpose: Attempts to list the contents of the root user's home directory.
+
+6. "sudo ls -a /root"
+
+Purpose: Lists all files, including hidden files, in the root user's home directory with administrator privileges.
+
+Results:
+
+(a) Number displayed after Upgrading:
+
+[Enter the number shown in the apt upgrade summary.]
+
+(b) Error produced by "ls /root":
+
+[Copy the exact error message.]
+
+(c) Explanation:
+
+The "ls /root" command failed because my normal user account did not have permission to access the root user's home directory. The "sudo ls -a /root" command worked because sudo allowed me to execute the command with administrator privileges.
+
+4. Understanding Linux File Permissions
+
+I used the following command:
+
+"ls -l /etc/passwd /etc/shadow"
+
+Purpose: Displays the permissions, owners, groups and other details of the two files.
+
+Output:
+
+1. [Copy the complete first line for /etc/passwd.]
+2. [Copy the complete second line for /etc/shadow.]
+
+Permission analysis:
+
+File 1: "/etc/passwd"
+
+- Owner: [Enter owner.]
+- Group: [Enter group.]
+- Everyone else: [Read/Nothing.]
+
+File 2: "/etc/shadow"
+
+- Owner: [Enter owner.]
+- Group: [Enter group.]
+- Everyone else: [Read/Nothing.]
+
+Access restriction test:
+
+Command used:
+
+"cat /etc/shadow"
+
+Error message: [Copy the exact error message.]
+
+Explanation:
+
+It is good that I received a permission-denied error because "/etc/shadow" contains sensitive password authentication information. Restricting access helps protect user account security.
+
+5. Creating a Virtual Machine Snapshot
+
+Before configuring SSH, I shut down the Ubuntu Server virtual machine.
+
+Command used inside Ubuntu:
+
+"sudo poweroff"
+
+After the VM powered off, I opened PowerShell and executed:
+
+cd "C:\Program Files\Oracle\VirtualBox"
+.\VBoxManage snapshot ubuntu-lab take fresh-install
+
+Purpose: Created a snapshot named "fresh-install" to save the current state of the virtual machine.
+
+6. Configuring SSH Access
+
+I configured port forwarding in VirtualBox using PowerShell.
+
+Command used:
+
+.\VBoxManage modifyvm ubuntu-lab --natpf1 "ssh,tcp,127.0.0.1,2222,,22"
+
+Purpose: Configured port forwarding to allow SSH connections from Windows to the Ubuntu Server virtual machine.
+
+The configuration uses:
+
+- Host address: "127.0.0.1"
+- Host port: "2222"
+- Guest port: "22"
+- Protocol: TCP
+
+After configuring port forwarding, I started the Ubuntu Server virtual machine and waited for the login screen.
+
+7. Connecting to Ubuntu Server Through SSH
+
+I opened PowerShell and used the SSH command:
+
+ssh myusername@127.0.0.1 -p 2222
+
+I replaced "myusername" with my actual Ubuntu username.
+
+I accepted the server fingerprint when prompted and entered my Ubuntu password.
+
+Results:
+
+(a) SSH login prompt:
+
+[Enter the prompt displayed after successful login, e.g. myusername@ubuntu-lab:~$]
+
+(b) Parts of the SSH command:
+
+- User: My Ubuntu username.
+- Host: "127.0.0.1"
+- Port: "2222"
+
+(c) Meaning of 127.0.0.1:
+
+127.0.0.1 is the localhost address, which refers to the same computer from which the connection is made. In this exercise, it allows Windows to connect to the Ubuntu virtual machine through the configured port forwarding.
+
+Command used to leave the SSH session:
+
+"exit"
+
+8. Conclusion
+
+I learned how to log into Ubuntu Server, identify the operating system, check network information, update and install software, understand Linux file permissions, create virtual machine snapshots and establish an SSH connection from Windows to Ubuntu Server.
