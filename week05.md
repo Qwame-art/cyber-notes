@@ -354,3 +354,148 @@ Command used to leave the SSH session:
 8. Conclusion
 
 I learned how to log into Ubuntu Server, identify the operating system, check network information, update and install software, understand Linux file permissions, create virtual machine snapshots and establish an SSH connection from Windows to Ubuntu Server.
+
+
+
+## Day 4 Redirecting, cat, less, wc and pipes
+A bigger log, counted and piped
+ Creating a Lab, Pipes and Redirection
+
+1. Make "~/lab" and Create a Log
+
+I created a directory called "lab" in my home directory and entered it.
+
+Commands used:
+
+mkdir ~/lab
+cd ~/lab
+
+I created a log file called "access.log" using the following commands:
+
+echo "08:01 login ama OK" > access.log
+echo "08:05 login kofi FAILED" >> access.log
+echo "08:06 login kofi FAILED" >> access.log
+echo "08:07 login kofi FAILED" >> access.log
+echo "08:09 login kofi OK" >> access.log
+echo "08:15 login esi FAILED" >> access.log
+echo "08:20 login yaw OK" >> access.log
+echo "08:30 logout ama" >> access.log
+
+I checked the number of lines in the file:
+
+wc -l access.log
+
+Expected output:
+
+8 access.log
+
+Explanation: The ">" operator creates or overwrites a file, while ">>" appends new content to an existing file. The "wc -l" command counts the number of lines in a file.
+
+2. Pipes
+
+A pipe ("|") passes the output of one command as input to another command.
+
+(a) Count the lines in access.log
+
+Command:
+
+cat access.log | wc -l
+
+Output:
+
+8
+
+(b) Display the fourth line of access.log
+
+Command:
+
+head -n 4 access.log | tail -n 1
+
+Output:
+
+08:07 login kofi FAILED
+
+(c) Count the entries in /etc
+
+Command:
+
+ls /etc | wc -l
+
+Output:
+
+[Write the number displayed by your terminal here.]
+
+(d) Using the less command
+
+Command:
+
+less access.log
+
+I pressed Space to move down to the next page and "q" to quit and return to the terminal.
+
+(e) Why does (a) print only 8?
+
+The pipe sends the contents of the file to "wc -l" as standard input, so it prints only the line count without the filename.
+
+3. Where Errors Go – Redirection
+
+I used the following commands to practise error redirection:
+
+(a) Display an error
+
+Command:
+
+ls /nothing
+
+Expected output:
+
+ls: cannot access '/nothing': No such file or directory
+
+(b) Redirect output to a file
+
+Command:
+
+ls /nothing > out.txt
+
+Did the error still show on the screen? Yes.
+
+(c) Display the contents of out.txt
+
+Command:
+
+cat out.txt
+
+Output:
+
+nothing
+
+(d) Redirect the error message to errors.txt
+
+Command:
+
+ls /nothing 2> errors.txt
+cat errors.txt
+
+Expected output:
+
+ls: cannot access '/nothing': No such file or directory
+
+(e) Hide the error message
+
+Command:
+
+ls /nothing 2>/dev/null
+
+Output:
+
+Nothing is displayed on the screen.
+
+4. Summary
+
+- A pipe ("|") passes the output of one command to another command.
+- ">" redirects standard output to a file.
+- ">>" appends standard output to a file.
+- "2>" redirects error messages to a file.
+- "/dev/null" discards redirected output.
+- "less" allows users to view a file page by page.
+- Space moves down, while "q" exits the "less" viewer.
