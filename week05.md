@@ -499,3 +499,204 @@ Nothing is displayed on the screen.
 - "/dev/null" discards redirected output.
 - "less" allows users to view a file page by page.
 - Space moves down, while "q" exits the "less" viewer.
+
+
+
+## Day 5  sort, uniq, wildcards, diff and file
+Count names, use wildcards, compare two logs, unmask a file
+1. Sort and Uniq
+
+I created a file called "names.txt" in the "lab" directory.
+
+Commands used:
+
+echo "kofi" > names.txt
+echo "ama" >> names.txt
+echo "kofi" >> names.txt
+echo "esi" >> names.txt
+echo "kofi" >> names.txt
+echo "ama" >> names.txt
+echo "yaw" >> names.txt
+
+(a) Sort the names alphabetically
+
+Command:
+
+sort names.txt
+
+Output:
+
+ama
+ama
+esi
+kofi
+kofi
+kofi
+yaw
+
+(b) Display consecutive duplicate lines only once
+
+Command:
+
+uniq names.txt
+
+Output:
+
+kofi
+ama
+kofi
+esi
+kofi
+ama
+yaw
+
+(c) Sort and remove duplicates
+
+Command:
+
+sort names.txt | uniq
+
+Output:
+
+ama
+esi
+kofi
+yaw
+
+(d) Count the occurrences of each name
+
+Command:
+
+sort names.txt | uniq -c
+
+Output:
+
+      2 ama
+      1 esi
+      3 kofi
+      1 yaw
+
+(e) Display names that occur only once
+
+Command:
+
+sort names.txt | uniq -u
+
+Output:
+
+esi
+yaw
+
+(f) Why did (b) still print kofi three times?
+
+The "uniq" command only removes consecutive duplicate lines, and the original file had other names between the occurrences of kofi.
+
+2. Wildcards
+
+I created four files using:
+
+touch day1.txt day2.txt day3.txt notes.md
+
+(a) Display all filenames ending in .txt
+
+Command:
+
+echo *.txt
+
+Output:
+
+access.log? 
+
+Expected output in a fresh lab containing the files created in this exercise and the earlier "out.txt", "access2.log", etc. will depend on which files are present. Record the exact filenames displayed by your terminal.
+
+(b) List files matching day?.txt
+
+Command:
+
+ls day?.txt
+
+Output:
+
+day1.txt  day2.txt  day3.txt
+
+(c) Display numbers from 1 to 5
+
+Command:
+
+echo {1..5}
+
+Output:
+
+1 2 3 4 5
+
+(d) Create three directories and list the contents
+
+Command:
+
+mkdir week{1..3}
+ls
+
+The three new directory names are:
+
+week1
+week2
+week3
+
+3. Diff and File
+
+I created a copy of "access.log" and added one new login entry to the copy.
+
+Commands used:
+
+cp access.log access2.log
+echo "08:45 login kofi FAILED" >> access2.log
+
+(a) Compare the two files
+
+Command:
+
+diff access.log access2.log
+
+Expected output:
+
+8a9
+> 08:45 login kofi FAILED
+
+(b) What does 8a9 mean?
+
+"8a9" means that a line was added to the second file after line 8 of the first file, making it line 9 in the second file.
+
+(c) Identify the file type of access.log
+
+Command:
+
+file access.log
+
+Expected output:
+
+access.log: ASCII text
+
+(d) Copy grep and identify its file type
+
+Commands:
+
+cp /usr/bin/grep photo.jpg
+file photo.jpg
+
+Expected output:
+
+photo.jpg: ELF 64-bit LSB pie executable, ...
+
+The ".jpg" extension did not fool the "file" command because it examines the actual contents and file signature rather than relying only on the filename extension.
+
+4. Summary
+
+- "sort" arranges lines alphabetically.
+- "uniq" removes consecutive duplicate lines.
+- "uniq -c" counts repeated lines.
+- "uniq -u" displays lines that occur only once.
+- "*" matches any number of characters.
+- "?" matches one character.
+- "{1..5}" generates a sequence of numbers.
+- "diff" compares two files and identifies their differences.
+- "file" identifies a file type by examining its contents.
