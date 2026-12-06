@@ -700,3 +700,130 @@ The ".jpg" extension did not fool the "file" command because it examines the act
 - "{1..5}" generates a sequence of numbers.
 - "diff" compares two files and identifies their differences.
 - "file" identifies a file type by examining its contents.
+
+
+
+## Day 6 find, grep, and review
+find and grep in your lab, then Bandit levels 4 to 9, then your week report
+ Find, Grep and OverTheWire Bandit
+
+1. Find and Grep
+
+(a) Find all log files
+
+Command:
+
+find ~/lab -name "*.log"
+
+Expected matching files:
+
+[Your lab path]/access.log
+[Your lab path]/access2.log
+
+(b) Find all directories
+
+Command:
+
+find ~/lab -type d
+
+Expected directories:
+
+[Your lab path]
+[Your lab path]/week1
+[Your lab path]/week2
+[Your lab path]/week3
+
+(c) Find files with a size of exactly 8 bytes
+
+Command:
+
+find ~/lab -size 8c
+
+Expected output:
+
+[Your lab path]/hello.txt
+
+(d) Find lines containing FAILED
+
+Command:
+
+grep FAILED access.log
+
+Expected output:
+
+08:05 login kofi FAILED
+08:06 login kofi FAILED
+08:07 login kofi FAILED
+08:15 login esi FAILED
+
+(e) Count lines containing FAILED
+
+Command:
+
+grep -c FAILED access.log
+
+Output:
+
+4
+
+(f) Find lines containing both kofi and OK
+
+Command:
+
+grep kofi access.log | grep OK
+
+Output:
+
+08:09 login kofi OK
+
+(g) Find files owned by root and belonging to the shadow group
+
+Command:
+
+find /etc -user root -group shadow
+
+First three lines of output:
+
+[Copy the first three lines displayed by your terminal here.]
+
+(h) Repeat the search while hiding error messages
+
+Command:
+
+find /etc -user root -group shadow 2>/dev/null
+
+Output:
+
+[Copy the output displayed by your terminal here.]
+
+(i) What did 2>/dev/null remove from (g)?
+
+It redirected error messages to "/dev/null", preventing them from appearing on the screen.
+
+2. OverTheWire Bandit – Levels 4 to 9
+
+I practised the OverTheWire Bandit challenges and worked towards logging in as bandit9.
+
+Level 4 → Level 5: Used the "file" command to identify the human-readable file.
+
+Level 5 → Level 6: Used "find" with file-size and executable-permission filters to locate the required file.
+
+Level 6 → Level 7: Used "find" to search by file owner, group and size.
+
+Level 7 → Level 8: Used "grep" to locate the required word in a file.
+
+Level 8 → Level 9: Used "sort" and "uniq" to identify the line that appeared only once.
+
+Security note: Bandit passwords were kept privately in "bandit.txt" and were not included in this repository.
+
+3. Summary
+
+- "find" searches for files and directories using specified conditions.
+- "grep" searches for matching text inside files.
+- "-name" searches by filename.
+- "-type d" searches for directories.
+- "-size" searches by file size.
+- "-user" and "-group" filter by ownership.
+- "-c" counts matching lines.
+- "2>/dev/null" hides error messages.
+- "sort | uniq" helps identify unique lines.
