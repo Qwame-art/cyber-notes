@@ -497,3 +497,55 @@ I saved the new password privately in "bandit.txt" and did not include it in my 
 - "tr" translates or replaces characters.
 - "A-Z" represents uppercase letters.
 - "a-z" represents lowercase letters.
+
+
+## Day 5 week 6 Users, sudo and ownership, then hexdumps
+A lab user, ownership, a hexdump, then Bandit 12 to 13
+
+ User Management, Sudo Logs and Hexdump
+
+1. Creating a second user
+
+- Created a new Ubuntu user named "kofi" using "sudo adduser kofi".
+- Switched to the new user using "su - kofi".
+- The "whoami" command printed: "kofi".
+- Checked the user's home directory using "ls /home/kofi".
+
+2. File ownership
+
+First "ls -l" owner and group: "root root"
+
+Second "ls -l" owner and group: "kofi kofi"
+
+The "chown" command changed the file ownership from root to kofi.
+
+3. Sudo trail
+
+Output of "sudo journalctl | grep adduser | tail -n 3":
+
+[Paste the three lines here, or write "nothing" if no lines appeared.]
+
+Administrators keep sudo records to track privileged activities, identify who performed administrative actions, and help investigate problems or suspicious activity.
+
+The test user "kofi" was deleted using "sudo deluser --remove-home kofi".
+
+4. Hexdump and reverse conversion
+
+Output of "xxd word.txt":
+
+00000000: 416b 7761 6162 610a                      Akwaaba.
+
+Output of "cat back.txt":
+
+Akwaaba
+
+The "xxd" command converted the text into hexadecimal, while "xxd -r" converted it back to its original form.
+
+5. Bandit Level 12 to Level 13
+
+Completed the OverTheWire Bandit Level 12 to Level 13 challenge.
+
+Password saved privately in "~/bandit.txt".
+
+
+
