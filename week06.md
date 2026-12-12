@@ -130,3 +130,155 @@ Output:
 - "kill" sends a signal to a process.
 - "top" displays real-time system and process information.
 - "history" displays previously entered commands.
+
+
+## Day 2 week 6 Background jobs, then compressing and archiving
+Jobs, and a backup of your Week 5 lab
+
+
+1. Jobs (Job Control)
+
+I used the Ubuntu terminal to practise managing background and suspended processes.
+
+(a) Start two background jobs
+
+Commands:
+
+sleep 500 &
+sleep 700 &
+
+(b) Display the jobs
+
+Command:
+
+jobs
+
+Output:
+
+[Copy the output displayed by your terminal here.]
+
+(c) Bring the first job to the foreground
+
+Command:
+
+fg %1
+
+I pressed "Ctrl + Z" to suspend the foreground job and return to the terminal prompt.
+
+(d) Display the jobs again
+
+Command:
+
+jobs
+
+Output:
+
+[Copy the output displayed by your terminal here.]
+
+(e) Resume the first job in the background
+
+Command:
+
+bg %1
+
+(f) Display the jobs
+
+Command:
+
+jobs
+
+Output:
+
+[Copy the output displayed by your terminal here.]
+
+(g) Terminate both jobs
+
+Command:
+
+kill %1 %2
+
+(h) Check the jobs again
+
+Command:
+
+jobs
+
+Output:
+
+[Copy the output displayed by your terminal here.]
+
+What did "fg %1" do?
+
+The "fg %1" command brought job number 1 from the background to the foreground, allowing it to run in the terminal.
+
+2. Creating and Restoring a Backup
+
+I created a compressed backup of my "lab" directory.
+
+(a) Enter the home directory
+
+Command:
+
+cd ~
+
+If the "lab" directory does not exist, create it:
+
+mkdir lab
+echo "test" > lab/test.txt
+
+(b) Create a compressed backup
+
+Command:
+
+tar -czvf lab-backup.tar.gz lab
+
+This command creates a compressed archive of the "lab" directory.
+
+(c) Check the backup file size
+
+Command:
+
+ls -lh lab-backup.tar.gz
+
+Output:
+
+[Copy your actual terminal output here.]
+
+Backup file size: [Write the size displayed.]
+
+(d) Create a restore directory
+
+Command:
+
+mkdir restore
+
+(e) Extract the backup
+
+Command:
+
+tar -xzvf lab-backup.tar.gz -C restore
+
+(f) List the restored files
+
+Command:
+
+ls restore/lab
+
+Output:
+
+[Copy the filenames displayed by your terminal here.]
+
+Why do people keep backups as ".tar.gz" files?
+
+People use ".tar.gz" files because they combine multiple files and directories into one archive and compress it to save storage space.
+
+3. Summary
+
+- "jobs" displays jobs running or suspended in the current terminal session.
+- "fg" brings a background job to the foreground.
+- "bg" resumes a suspended job in the background.
+- "Ctrl + Z" suspends a foreground job.
+- "kill" sends a termination signal to a job or process.
+- "tar -czvf" creates a compressed archive.
+- "tar -xzvf" extracts a compressed archive.
+- "ls -lh" displays file sizes in a human-readable format.
