@@ -383,3 +383,117 @@ https://overthewire.org/wargames/bandit/
 - "strings" extracts readable text from binary files.
 - "grep" searches for matching text.
 - "head -n 3" displays the first three lines.
+
+
+## Day 4 week 6 xargs, links, who and su, then tr and ROT13
+xargs, a link, tr, then Bandit 11 to 12
+Day 4 – Xargs, Symbolic Links and TR
+
+1. Xargs and a Symbolic Link
+
+I entered my lab directory:
+
+cd ~/lab
+
+(a) Count the lines in all text files
+
+Command:
+
+find ~/lab -name "*.txt" | xargs wc -l
+
+Output:
+
+[Copy your actual terminal output here.]
+
+Last line of output: [Write the last line displayed.]
+
+(b) Create a symbolic link
+
+Command:
+
+ln -s ~/lab/access.log latest.log
+
+I checked the symbolic link using:
+
+ls -l latest.log
+
+Output:
+
+[Copy the line displayed by your terminal here.]
+
+The first letter "l" means that the file is a symbolic link. A symbolic link points to another file or directory.
+
+(c) Display the first two lines through the link
+
+Command:
+
+cat latest.log | head -n 2
+
+Output:
+
+08:01 login ama OK
+08:05 login kofi FAILED
+
+(d) Display logged-in users
+
+Command:
+
+who
+
+Output:
+
+[Copy your actual terminal output here.]
+
+2. TR – Character Translation
+
+(a) Convert lowercase letters to uppercase
+
+Command:
+
+echo "akwaaba" | tr 'a-z' 'A-Z'
+
+Output:
+
+AKWAABA
+
+(b) Translate characters using the specified character sets
+
+Command:
+
+echo "Akwaaba" | tr 'A-Za-z' 'B-ZAb-za'
+
+Output:
+
+[Copy your actual terminal output here.]
+
+(c) Translate the characters again
+
+Command:
+
+echo "Blxbbcb" | tr 'A-Za-z' 'ZA-Yza-y'
+
+Output:
+
+[Copy your actual terminal output here.]
+
+What did the third line do to the second line's answer?
+
+[Explain how the third command translated the characters from the second command's output.]
+
+3. OverTheWire Bandit – Level 11 to Level 12
+
+I continued the OverTheWire Bandit challenges and worked towards logging in as bandit12.
+
+Level 11 → Level 12: Used the "tr" command to reverse the character rotation and reveal the required password.
+
+I saved the new password privately in "bandit.txt" and did not include it in my GitHub repository.
+
+4. Summary
+
+- "xargs" passes input from one command to another as arguments.
+- "ln -s" creates a symbolic link.
+- "ls -l" displays file details, including symbolic links.
+- "who" displays information about currently logged-in users.
+- "tr" translates or replaces characters.
+- "A-Z" represents uppercase letters.
+- "a-z" represents lowercase letters.
