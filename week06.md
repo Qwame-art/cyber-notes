@@ -282,3 +282,104 @@ People use ".tar.gz" files because they combine multiple files and directories i
 - "tar -czvf" creates a compressed archive.
 - "tar -xzvf" extracts a compressed archive.
 - "ls -lh" displays file sizes in a human-readable format.
+
+
+## Day 3 week 6 nano and aliases, then encoding and strings
+Edit a file, make an alias, then Bandit 9 to 11
+Week 6
+
+ Nano, Aliases, Base64 and Strings
+
+1. Nano and an Alias
+
+I opened the Bash configuration file using Nano.
+
+Command:
+
+nano ~/.bashrc
+
+I moved to the bottom of the file, pressed Enter and added the following alias:
+
+alias ll='ls -lah'
+
+I saved the file using "Ctrl + O", pressed Enter and exited using "Ctrl + X".
+
+I then reloaded the Bash configuration:
+
+source ~/.bashrc
+
+(a) Display the contents of my home directory
+
+Command:
+
+ll ~
+
+First line of output:
+
+total [Write the actual value displayed here]
+
+(b) Why was "source ~/.bashrc" needed?
+
+It reloads the Bash configuration file so that the newly created "ll" alias becomes available in the current terminal session.
+
+2. Base64 and Strings
+
+(a) Encode text using Base64
+
+Command:
+
+echo "Akwaaba" | base64
+
+Output:
+
+QWt3YWFiYQo=
+
+(b) Decode Base64 text
+
+Command:
+
+echo "QWt3YWFiYQo=" | base64 -d
+
+Output:
+
+Akwaaba
+
+(c) Display the first three readable strings from grep
+
+Command:
+
+strings /usr/bin/grep | head -n 3
+
+Output:
+
+[Copy the first three lines displayed by your terminal here.]
+
+If "strings" is unavailable, I install it using:
+
+sudo apt install binutils
+
+3. OverTheWire Bandit – Levels 9 to 11
+
+I continued practising the OverTheWire Bandit challenges, progressing from Level 9 towards Level 11.
+
+Level 9 → Level 10: Used "strings" and "grep" to locate readable information in a file.
+
+Level 10 → Level 11: Used Base64 decoding with "base64 -d" to decode the encoded information.
+
+I stored the new Bandit passwords privately in "bandit.txt" and did not include them in my GitHub repository.
+
+Official website:
+
+https://overthewire.org/wargames/bandit/
+
+4. Summary
+
+- "nano" is a terminal-based text editor.
+- ".bashrc" stores Bash configuration settings.
+- An alias creates a shortcut for a command.
+- "source ~/.bashrc" reloads the configuration file.
+- "base64" encodes data into Base64 format.
+- "base64 -d" decodes Base64 data.
+- "strings" extracts readable text from binary files.
+- "grep" searches for matching text.
+- "head -n 3" displays the first three lines.
