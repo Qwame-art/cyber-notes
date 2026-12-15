@@ -38,3 +38,43 @@ d. Uptime: [Enter how long the VM has been running]
 e. Why does the VM show about 2 GB of memory when the laptop has more?
 
 The virtual machine has been allocated about 2 GB of RAM in VirtualBox, so it uses that allocated amount rather than all the physical memory available on the laptop.
+
+
+## Day 2 week 7 Task Manager and other quick tools
+What is running, and what starts with Windows
+Day 2 – Task Manager and Linux Processes
+
+1. Windows Task Manager
+
+(a) Top 3 processes by memory usage
+
+1. [Process name] – [Memory]
+2. [Process name] – [Memory]
+3. [Process name] – [Memory]
+
+(b) Performance – Memory
+
+- In use: [Enter value]
+- Total: [Enter value]
+
+(c) Startup apps (Enabled)
+
+Application| Startup impact
+[App name]| [High/Medium/Low/Not measured]
+[App name]| [High/Medium/Low/Not measured]
+
+2. Resource Monitor
+
+(d) Process at the top of Processes with Disk Activity:
+
+[Enter process name]
+
+3. Ubuntu Process Monitoring
+
+(e) COMMAND name of the top process:
+
+[Enter command name]
+
+(f) Which Windows tool does this Linux command copy?
+
+It copies the process-monitoring function of Windows Task Manager because both display running processes and their memory usage.
