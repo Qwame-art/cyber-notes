@@ -548,4 +548,52 @@ Completed the OverTheWire Bandit Level 12 to Level 13 challenge.
 Password saved privately in "~/bandit.txt".
 
 
+## Day 6 week 6 Permissions and chmod, then review
+Make a script run, then your week report
+Day 6 – Linux Cheat Sheet
 
+Command| Full name| What it does| One example
+"du"| Disk Usage| Shows how much disk space files and folders use.| "du -sh ~"
+"df"| Disk Free| Shows available and used disk space.| "df -h /"
+"history"| Command History| Displays previously entered commands.| "history"
+"ps"| Process Status| Displays information about running processes.| "ps"
+"top"| Table of Processes| Shows running processes and system resource usage in real time.| "top"
+"kill"| Kill (terminate) a process| Sends a signal to stop or control a process.| "kill 1234"
+"jobs"| Jobs| Lists background and stopped jobs in the current shell.| "jobs"
+"tar"| Tape Archive| Combines files into an archive and can extract them.| "tar -czvf backup.tar.gz lab"
+"nano"| Nano Text Editor| Opens a simple text editor in the terminal.| "nano notes.txt"
+"base64"| Base64 Encoding/Decoding| Encodes or decodes data using Base64.| "echo "Akwaaba" | base64"
+"tr"| Translate| Translates or replaces characters in text.| "echo "akwaaba" | tr 'a-z' 'A-Z'"
+"ln"| Link| Creates links between files.| "ln -s ~/lab/access.log latest.log"
+"chown"| Change Owner| Changes the owner and group of a file.| "sudo chown kofi:kofi gift.txt"
+"chmod"| Change Mode| Changes file or directory permissions.| "chmod 755 script.sh"
+
+ File Permissions and Bandit Lessons
+
+1. File permissions
+
+First "ls -l hello.sh" permission:
+"-rw-r--r--"
+
+Second "ls -l hello.sh" permission:
+"-rwxr--r--"
+
+Third "ls -l hello.sh" permission:
+"-rw-------"
+
+Error from the first "./hello.sh":
+"Permission denied"
+
+Output from the second "./hello.sh":
+"Akwaaba from my script"
+
+2. Bandit lessons
+
+- Level 9 → 10: Used "strings" and "grep" to identify readable information in a file.
+- Level 10 → 11: Base64 is an encoding format, so decoding reverses it.
+- Level 11 → 12: Used "tr" to reverse a character rotation.
+- Level 12 → 13: Used "xxd" and file extraction techniques to recover the original data.
+
+3. What I learned
+
+Linux permissions control who can read, write and execute files. The "chmod" command changes these permissions, while "chmod u+x" gives the file owner permission to execute a file.
